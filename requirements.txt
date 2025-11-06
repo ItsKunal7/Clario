@@ -1,0 +1,30 @@
+# Core API Framework
+fastapi==0.120.0
+uvicorn==0.38.0
+pydantic==2.12.3
+typing-extensions==4.15.0
+
+# Web Scraping & Requests
+requests==2.32.5
+beautifulsoup4==4.14.2
+lxml==5.3.0
+
+# NLP & ML Models
+spacy==3.8.7
+transformers==4.57.1
+torch>=2.0.0
+sentencepiece==0.2.1
+sacremoses==0.1.1
+
+# Text Processing
+textblob==0.17.1
+langdetect==1.0.9 
+
+# Database
+psycopg2-binary==2.9.11
+python-dotenv==1.0.0
+
+# Additional utilities
+numpy>=1.24.0
+scipy>=1.11.0
+accelerate==0.27.0  

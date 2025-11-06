@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Clario - Enhanced</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="container">
+    <!-- Header -->
+    <div class="header">
+      <div class="logo">Clario</div>
+      <div class="tagline">AI-Powered Research Assistant</div>
+    </div>
+
+    <!-- Input Section -->
+    <div class="input-section">
+      <textarea id="inputText" placeholder="Paste text or URL to analyze..."></textarea>
+      
+      <!-- Summarization Options -->
+      <div class="options-row">
+        <div class="option-group">
+          <label>Length:</label>
+          <select id="lengthSelect">
+            <option value="short">Short</option>
+            <option value="medium" selected>Medium</option>
+            <option value="full">Full</option>
+          </select>
+        </div>
+        
+        <div class="option-group">
+          <label>Method:</label>
+          <select id="methodSelect">
+            <option value="abstractive" selected>Abstractive</option>
+            <option value="extractive">Extractive</option>
+          </select>
+        </div>
+        
+        <div class="option-group">
+          <label>Language:</label>
+          <select id="languageSelect">
+            <option value="en" selected>English</option>
+            <option value="es">Spanish</option>
+            <option value="fr">French</option>
+            <option value="de">German</option>
+            <option value="zh">Chinese</option>
+            <option value="ja">Japanese</option>
+            <option value="ar">Arabic</option>
+            <option value="hi">Hindi</option>
+            <option value="pt">Portuguese</option>
+            <option value="ru">Russian</option>
+          </select>
+        </div>
+      </div>
+    </div>
+
+    <!-- Main Action Buttons -->
+    <div class="actions">
+      <button id="summarizeBtn" class="primary-btn">✨ Summarize</button>
+      <button id="biasBtn">🔍 Bias Check</button>
+      <button id="entitiesBtn">🏷️ Entities</button>
+      <button id="sentimentBtn">💭 Sentiment</button>
+    </div>
+
+    <!-- Secondary Actions -->
+    <div class="secondary-actions">
+      <button id="citationBtn">📚 Citation</button>
+      <button id="updateBtn">🔄 Check Updates</button>
+      <button id="translateBtn">🌐 Translate</button>
+      <button id="shareBtn">📤 Share</button>
+    </div>
+
+    <!-- Results Section -->
+    <div class="result-section">
+      <div class="result-header">
+        <div class="result-title">Results</div>
+        <button id="copyResultBtn" class="icon-btn" title="Copy">📋</button>
+      </div>
+      <div id="result"></div>
+      
+      <!-- Highlights Section -->
+      <div id="highlightsSection" class="highlights-section" style="display:none;">
+        <div class="highlights-title">Key Highlights</div>
+        <div id="highlights"></div>
+      </div>
+      
+      <!-- Entities Section -->
+      <div id="entitiesSection" class="entities-section" style="display:none;">
+        <div class="entities-title">Extracted Entities</div>
+        <div id="entities"></div>
+      </div>
+      
+      <!-- Bias Breakdown -->
+      <div id="biasSection" class="bias-section" style="display:none;">
+        <div class="bias-title">Bias Analysis</div>
+        <div id="biasChart" class="bias-chart"></div>
+        <div id="biasDetails"></div>
+      </div>
+    </div>
+
+    <!-- Share Modal -->
+    <div id="shareModal" class="modal" style="display:none;">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h3>Share Summary</h3>
+          <button class="modal-close" id="closeShareModal">✕</button>
+        </div>
+        <div class="share-options">
+          <button class="share-btn" data-platform="clipboard">
+            📋 Copy to Clipboard
+          </button>
+          <button class="share-btn" data-platform="whatsapp">
+            💬 WhatsApp
+          </button>
+          <button class="share-btn" data-platform="email">
+            📧 Email
+          </button>
+          <button class="share-btn" data-platform="twitter">
+            🐦 Twitter
+          </button>
+          <button class="share-btn" data-platform="facebook">
+            📘 Facebook
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Citation Modal -->
+    <div id="citationModal" class="modal" style="display:none;">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h3>Generate Citation</h3>
+          <button class="modal-close" id="closeCitationModal">✕</button>
+        </div>
+        <div class="citation-options">
+          <label>Citation Style:</label>
+          <select id="citationStyle">
+            <option value="APA">APA</option>
+            <option value="MLA">MLA</option>
+            <option value="Chicago">Chicago</option>
+          </select>
+          <button id="generateCitationBtn" class="primary-btn">Generate</button>
+        </div>
+        <div id="citationResult" class="citation-result"></div>
+      </div>
+    </div>
+
+    <!-- User Preferences Section -->
+    <div class="preferences-section" style="display:none;" id="preferencesSection">
+      <div class="preferences-title">📊 Your Preferred Sources</div>
+      <div id="preferencesList"></div>
+    </div>
+
+    <!-- Loading Spinner -->
+    <div id="loadingSpinner" class="spinner" style="display:none;">
+      <div class="spinner-circle"></div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="toast"></div>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>
