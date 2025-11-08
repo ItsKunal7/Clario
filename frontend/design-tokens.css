@@ -1,0 +1,90 @@
+/* Design tokens */
+
+:root {
+  /* Colors - Light Mode */
+  --color-bg-primary: #ffffff;
+  --color-bg-secondary: #f8f9fa;
+  --color-bg-sidebar: #ffffff;
+  --color-text-primary: #1a1a1a;
+  --color-text-secondary: #00000099;
+  --color-border: #00000014;
+  
+  /* Brand Colors */
+  --color-primary: #667eea;
+  --color-primary-dark: #5568d3;
+  --color-secondary: #764ba2;
+  --color-accent: #8b9cf5;
+  
+  /* UI Colors */
+  --color-success: #10b981;
+  --color-error: #ef4444;
+  --color-warning: #f59e0b;
+  
+  /* Dark Mode Colors */
+  --color-bg-primary-dark: #0f0f0f;
+  --color-bg-secondary-dark: #151515;
+  --color-bg-sidebar-dark: #141414;
+  --color-text-primary-dark: #f5f5f5;
+  --color-text-secondary-dark: #ffffff99;
+  --color-border-dark: #ffffff1a;
+  
+  /* Typography */
+  --font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-size-xs: 10px;
+  --font-size-sm: 12px;
+  --font-size-base: 14px;
+  --font-size-lg: 16px;
+  --font-size-xl: 20px;
+  --font-size-2xl: 24px;
+  --font-size-3xl: 28px;
+  
+  --font-weight-normal: 400;
+  --font-weight-medium: 500;
+  --font-weight-semibold: 600;
+  --font-weight-bold: 700;
+  
+  /* Spacing */
+  --spacing-xs: 4px;
+  --spacing-sm: 8px;
+  --spacing-md: 12px;
+  --spacing-lg: 16px;
+  --spacing-xl: 20px;
+  --spacing-2xl: 24px;
+  --spacing-3xl: 32px;
+  
+  /* Border Radius */
+  --radius-sm: 6px;
+  --radius-md: 8px;
+  --radius-lg: 10px;
+  --radius-xl: 12px;
+  --radius-2xl: 16px;
+  --radius-full: 9999px;
+  
+  /* Shadows */
+  --shadow-sm: 0 1px 2px #0000000d;
+  --shadow-md: 0 4px 6px #0000001a;
+  --shadow-lg: 0 10px 15px #0000001a;
+  --shadow-xl: 0 20px 25px #00000026;
+  
+  /* Layout */
+  --sidebar-width: 160px;
+  --sidebar-width-collapsed: 60px;
+  --popup-width: 500px;
+  --popup-height: 600px;
+  
+  /* Transitions */
+  --transition-fast: 0.15s ease;
+  --transition-base: 0.2s ease;
+  --transition-slow: 0.3s ease;
+}
+
+/* Dark Mode Overrides */
+body.dark {
+  --color-bg-primary: var(--color-bg-primary-dark);
+  --color-bg-secondary: var(--color-bg-secondary-dark);
+  --color-bg-sidebar: var(--color-bg-sidebar-dark);
+  --color-text-primary: var(--color-text-primary-dark);
+  --color-text-secondary: var(--color-text-secondary-dark);
+  --color-border: var(--color-border-dark);
+}
+

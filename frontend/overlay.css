@@ -1,25 +1,32 @@
+/* Clario Overlay */
+
 .clario-overlay {
   position: absolute;
   z-index: 9999999;
   max-width: 520px;
   min-width: 480px;
-  padding: 16px;
-  border-radius: 14px;
-  box-shadow: 0 8px 32px rgba(0,0,0,0.18);
-  backdrop-filter: blur(20px) saturate(150%);
-  -webkit-backdrop-filter: blur(20px) saturate(150%);
+  width: max-content;
+  max-height: 70vh;
+  padding: 12px;
+  border-radius: 8px;
+  border: 1px solid #404040;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
   transition: transform 200ms cubic-bezier(0.4, 0, 0.2, 1), 
               opacity 200ms cubic-bezier(0.4, 0, 0.2, 1);
   opacity: 0;
   transform: translateY(10px) scale(0.96);
-  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
-  background: rgba(255,255,255,0.65);
-  color: #111;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  background: #1f1f1f;
+  color: #e0e0e0;
+  overflow-y: auto;
+  overflow-x: hidden;
+  pointer-events: auto;
 }
 
-.clario-overlay.dark {
-  background: rgba(25,25,25,0.6);
-  color: #f5f5f5;
+.clario-overlay.light {
+  background: #ffffff;
+  color: #1a1a1a;
+  border: 1px solid #60a5fa;
 }
 
 .clario-overlay.clario-show {
@@ -32,58 +39,82 @@
   display: flex;
   justify-content: space-between;
   align-items: center;
-  margin-bottom: 12px;
+  padding: 6px 4px;
+  margin-bottom: 10px;
+  border-bottom: 1px solid #404040;
+}
+
+.clario-overlay.light .clario-header {
+  border-bottom: 1px solid #60a5fa;
 }
 
 .clario-overlay .clario-title { 
-  font-weight: 600; 
-  font-size: 14px; 
-  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-  -webkit-background-clip: text;
-  background-clip: text;
-  -webkit-text-fill-color: transparent;
+  font-weight: 700;
+  font-size: 14px;
+  color: #8b5cf6;
+  margin: 0;
+}
+
+.clario-overlay.light .clario-title {
+  color: #7c3aed;
 }
 
 .clario-overlay .clario-actions {
   display: flex;
   gap: 6px;
+  align-items: center;
 }
 
 .clario-overlay .clario-icon-btn {
-  background: rgba(0,0,0,0.05);
+  background: transparent;
   border: none;
   cursor: pointer;
-  font-size: 14px;
-  padding: 6px 10px;
-  border-radius: 6px;
+  font-size: 16px;
+  padding: 4px;
+  width: 24px;
+  height: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 4px;
   transition: all 0.2s ease;
-  color: #667eea;  /* Purple color matching the logo */
-  font-weight: 600;
+  color: #9ca3af;
 }
 
-.clario-overlay.dark .clario-icon-btn {
-  background: rgba(255,255,255,0.08);
-  color: #8b9cf5;
+.clario-overlay.light .clario-icon-btn {
+  color: #6b7280;
 }
 
 .clario-overlay .clario-icon-btn:hover {
-  background: rgba(102, 126, 234, 0.15);
-  transform: scale(1.05);
+  background: rgba(139, 92, 246, 0.2);
+  color: #8b5cf6;
 }
 
-.clario-overlay.dark .clario-icon-btn:hover {
-  background: rgba(139, 156, 245, 0.15);
+.clario-overlay.light .clario-icon-btn:hover {
+  background: rgba(124, 58, 237, 0.2);
+  color: #7c3aed;
 }
 
 /* Content */
 .clario-overlay .clario-content {
-  margin-bottom: 12px;
+  margin-bottom: 10px;
+  max-height: calc(70vh - 140px);
+  overflow-y: auto;
+  overflow-x: hidden;
+  padding: 4px 0;
 }
 
 .clario-overlay .clario-summary { 
-  font-size: 13px; 
-  line-height: 1.5; 
+  font-size: 13px;
+  line-height: 1.6;
   margin-bottom: 10px;
+  color: #e0e0e0;
+  white-space: pre-wrap;
+  word-wrap: break-word;
+}
+
+.clario-overlay.light .clario-summary {
+  color: #1a1a1a;
 }
 
 /* Highlights */
@@ -95,21 +126,31 @@
 }
 
 .clario-chip { 
-  padding: 5px 10px; 
-  border-radius: 12px; 
-  font-size: 11px; 
-  background: rgba(102, 126, 234, 0.12); 
-  color: inherit;
+  padding: 4px 8px; 
+  border-radius: 6px; 
+  font-size: 11px;
+  font-weight: 500;
+  background: rgba(139, 92, 246, 0.15);
+  color: #8b5cf6;
   transition: all 0.2s ease;
+  border: 1px solid rgba(139, 92, 246, 0.2);
 }
 
-.clario-overlay.dark .clario-chip { 
-  background: rgba(102, 126, 234, 0.18); 
+.clario-overlay.light .clario-chip {
+  background: rgba(124, 58, 237, 0.1);
+  color: #7c3aed;
+  border: 1px solid rgba(124, 58, 237, 0.2);
 }
 
 .clario-chip:hover {
-  background: rgba(102, 126, 234, 0.2);
+  background: rgba(139, 92, 246, 0.25);
   transform: translateY(-1px);
+  border-color: rgba(139, 92, 246, 0.4);
+}
+
+.clario-overlay.light .clario-chip:hover {
+  background: rgba(124, 58, 237, 0.2);
+  border-color: rgba(124, 58, 237, 0.4);
 }
 
 /* Entities */
@@ -118,25 +159,39 @@
 }
 
 .entities-title {
-  font-size: 10px;
+  font-size: 11px;
   font-weight: 600;
   text-transform: uppercase;
-  opacity: 0.7;
-  margin-bottom: 6px;
   letter-spacing: 0.5px;
+  margin-bottom: 6px;
+  color: #9ca3af;
+}
+
+.clario-overlay.light .entities-title {
+  color: #6b7280;
 }
 
 .entity-chip {
-  background: rgba(118, 75, 162, 0.12);
+  background: rgba(139, 92, 246, 0.15);
+  color: #8b5cf6;
+  border: 1px solid rgba(139, 92, 246, 0.2);
   cursor: pointer;
 }
 
-.entity-chip:hover {
-  background: rgba(118, 75, 162, 0.22);
+.clario-overlay.light .entity-chip {
+  background: rgba(124, 58, 237, 0.1);
+  color: #7c3aed;
+  border: 1px solid rgba(124, 58, 237, 0.2);
 }
 
-.clario-overlay.dark .entity-chip {
-  background: rgba(118, 75, 162, 0.18);
+.entity-chip:hover {
+  background: rgba(139, 92, 246, 0.25);
+  border-color: rgba(139, 92, 246, 0.4);
+}
+
+.clario-overlay.light .entity-chip:hover {
+  background: rgba(124, 58, 237, 0.2);
+  border-color: rgba(124, 58, 237, 0.4);
 }
 
 /* Bias Bar */
@@ -146,7 +201,12 @@
   border-radius: 8px;
   overflow: hidden;
   margin-top: 10px;
-  box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  border: 1px solid #404040;
+}
+
+.clario-overlay.light .clario-bias-bar {
+  border: 1px solid #60a5fa;
 }
 
 .bias-factual {
@@ -178,34 +238,44 @@
   display: flex;
   gap: 6px;
   flex-wrap: wrap;
+  padding-top: 8px;
+  border-top: 1px solid #404040;
+}
+
+.clario-overlay.light .clario-footer {
+  border-top: 1px solid #60a5fa;
 }
 
 .clario-overlay .clario-btn {
-  background: rgba(0,0,0,0.06);
-  border: none;
-  padding: 8px 12px;
-  border-radius: 8px;
+  background: transparent;
+  border: 1px solid #404040;
+  padding: 6px 10px;
+  border-radius: 6px;
   font-size: 11px;
-  cursor: pointer;
-  color: inherit;
-  transition: all 0.2s ease;
   font-weight: 500;
+  cursor: pointer;
+  color: #9ca3af;
+  transition: all 0.2s ease;
   flex: 1;
-  min-width: 80px;
+  min-width: 70px;
 }
 
-.clario-overlay.dark .clario-btn { 
-  background: rgba(255,255,255,0.1); 
+.clario-overlay.light .clario-btn {
+  border: 1px solid #60a5fa;
+  color: #6b7280;
 }
 
 .clario-overlay .clario-btn:hover {
-  background: rgba(0,0,0,0.12);
+  background: rgba(139, 92, 246, 0.2);
+  border-color: #8b5cf6;
+  color: #8b5cf6;
   transform: translateY(-1px);
-  box-shadow: 0 2px 8px rgba(0,0,0,0.1);
 }
 
-.clario-overlay.dark .clario-btn:hover {
-  background: rgba(255,255,255,0.18);
+.clario-overlay.light .clario-btn:hover {
+  background: rgba(124, 58, 237, 0.2);
+  border-color: #7c3aed;
+  color: #7c3aed;
 }
 
 .clario-overlay .clario-btn:active {
@@ -216,21 +286,23 @@
 .clario-share-menu {
   position: absolute;
   bottom: 50px;
-  right: 16px;
-  background: rgba(255,255,255,0.95);
-  border-radius: 10px;
+  right: 12px;
+  background: #1f1f1f;
+  border: 1px solid #404040;
+  border-radius: 8px;
   padding: 8px;
-  box-shadow: 0 4px 20px rgba(0,0,0,0.15);
-  backdrop-filter: blur(10px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
   display: none;
   flex-direction: column;
   gap: 4px;
   z-index: 10;
   animation: slideUp 0.2s ease;
+  min-width: 160px;
 }
 
-.clario-overlay.dark .clario-share-menu {
-  background: rgba(30,30,30,0.95);
+.clario-overlay.light .clario-share-menu {
+  background: #ffffff;
+  border: 1px solid #60a5fa;
 }
 
 @keyframes slideUp {
@@ -245,45 +317,93 @@
 }
 
 .share-option {
-  background: rgba(0,0,0,0.05);
+  background: transparent;
   border: none;
-  padding: 10px 14px;
-  border-radius: 8px;
+  padding: 8px 12px;
+  border-radius: 6px;
   font-size: 12px;
+  font-weight: 500;
   cursor: pointer;
   text-align: left;
   white-space: nowrap;
   transition: all 0.2s ease;
-  color: inherit;
+  color: #9ca3af;
+  display: flex;
+  align-items: center;
+  gap: 8px;
 }
 
-.clario-overlay.dark .share-option {
-  background: rgba(255,255,255,0.08);
+.clario-overlay.light .share-option {
+  color: #6b7280;
 }
 
 .share-option:hover {
-  background: rgba(0,0,0,0.1);
-  transform: translateX(3px);
+  background: rgba(139, 92, 246, 0.2);
+  color: #8b5cf6;
 }
 
-.clario-overlay.dark .share-option:hover {
-  background: rgba(255,255,255,0.15);
+.clario-overlay.light .share-option:hover {
+  background: rgba(124, 58, 237, 0.2);
+  color: #7c3aed;
+}
+
+.share-option .share-icon {
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
+  object-fit: contain;
+}
+
+.share-option .share-icon svg {
+  width: 16px;
+  height: 16px;
+  stroke: currentColor;
+  fill: none;
+}
+
+.share-option span {
+  flex: 1;
+}
+
+/* X logo (dark and light mode) */
+.share-option .x-icon-light {
+  display: block;
+}
+
+.share-option .x-icon-dark {
+  display: none;
+}
+
+.clario-overlay.light .share-option .x-icon-light {
+  display: none;
+}
+
+.clario-overlay.light .share-option .x-icon-dark {
+  display: block;
 }
 
 /* Copied Feedback */
 .clario-copied {
   position: absolute;
-  bottom: -28px;
-  right: 16px;
+  bottom: -32px;
+  right: 12px;
   font-size: 11px;
-  background: rgba(0,0,0,0.85);
-  color: white;
+  font-weight: 500;
+  background: #1f1f1f;
+  border: 1px solid #404040;
+  color: #e0e0e0;
   padding: 6px 12px;
   border-radius: 6px;
   opacity: 0;
   transition: opacity 0.3s ease, transform 0.3s ease;
   pointer-events: none;
-  box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+}
+
+.clario-overlay.light .clario-copied {
+  background: #ffffff;
+  border: 1px solid #60a5fa;
+  color: #1a1a1a;
 }
 
 .clario-copied.show { 
@@ -291,38 +411,77 @@
   transform: translateY(-4px); 
 }
 
-/* Scrollbar (if needed) */
+/* Scrollbar */
 .clario-overlay::-webkit-scrollbar {
-  width: 5px;
+  width: 6px;
 }
 
 .clario-overlay::-webkit-scrollbar-track {
-  background: rgba(0,0,0,0.05);
-  border-radius: 3px;
+  background: transparent;
 }
 
 .clario-overlay::-webkit-scrollbar-thumb {
-  background: rgba(0,0,0,0.2);
+  background: #404040;
   border-radius: 3px;
 }
 
-.clario-overlay.dark::-webkit-scrollbar-track {
-  background: rgba(255,255,255,0.05);
+.clario-overlay::-webkit-scrollbar-thumb:hover {
+  background: #505050;
 }
 
-.clario-overlay.dark::-webkit-scrollbar-thumb {
-  background: rgba(255,255,255,0.2);
+.clario-overlay.light::-webkit-scrollbar-thumb {
+  background: #60a5fa;
+  opacity: 0.5;
+}
+
+.clario-overlay.light::-webkit-scrollbar-thumb:hover {
+  opacity: 0.7;
+}
+
+.clario-content::-webkit-scrollbar {
+  width: 6px;
+}
+
+.clario-content::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.clario-content::-webkit-scrollbar-thumb {
+  background: #404040;
+  border-radius: 3px;
+}
+
+.clario-content::-webkit-scrollbar-thumb:hover {
+  background: #505050;
+}
+
+.clario-overlay.light .clario-content::-webkit-scrollbar-thumb {
+  background: #60a5fa;
+  opacity: 0.5;
+}
+
+.clario-overlay.light .clario-content::-webkit-scrollbar-thumb:hover {
+  opacity: 0.7;
 }
 
 /* Loading Animation */
 @keyframes pulse {
-  0%, 100% { opacity: 1; }
-  50% { opacity: 0.5; }
+  0%, 100% { 
+    opacity: 1; 
+  }
+  50% { 
+    opacity: 0.5; 
+  }
 }
 
 .clario-summary:empty::before {
   content: "Loading...";
   animation: pulse 1.5s ease-in-out infinite;
+  color: #9ca3af;
+}
+
+.clario-overlay.light .clario-summary:empty::before {
+  color: #6b7280;
 }
 
 /* Responsive adjustments */
@@ -330,9 +489,16 @@
   .clario-overlay {
     max-width: 90vw;
     min-width: 320px;
+    padding: 10px;
   }
   
   .clario-footer {
-    grid-template-columns: repeat(2, 1fr);
+    gap: 4px;
+  }
+  
+  .clario-btn {
+    min-width: 60px;
+    padding: 6px 8px;
+    font-size: 10px;
   }
 }
