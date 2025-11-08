@@ -7,10 +7,10 @@ typing-extensions==4.15.0
 # Web Scraping & Requests
 requests==2.32.5
 beautifulsoup4==4.14.2
-lxml==5.3.0
+lxml>=5.3.0  # Updated to 6.0.2 for Python 3.14 compatibility
 
 # NLP & ML Models
-spacy==3.8.7
+spacy>=3.8.2,<4.0.0 # Updated to 4.0.0 for Python 3.14 compatibility
 transformers==4.57.1
 torch>=2.0.0
 sentencepiece==0.2.1

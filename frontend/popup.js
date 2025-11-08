@@ -3,7 +3,7 @@ const USER_ID = "user_" + Date.now();
 
 // DOM ELEMENTS 
 const inputText = document.getElementById("inputText");
-const resultDiv = document.getElementById("result");
+const resultDiv = document.getElementById("result") || document.querySelector(".summary-output");
 const lengthSelect = document.getElementById("lengthSelect");
 const methodSelect = document.getElementById("methodSelect");
 const languageSelect = document.getElementById("languageSelect");
@@ -21,18 +21,213 @@ const toast = document.getElementById("toast");
 const preferencesSection = document.getElementById("preferencesSection");
 const preferencesList = document.getElementById("preferencesList");
 
+// Theme Elements
+const themeToggle = document.getElementById("themeToggle");
+const themeCheckbox = document.getElementById("themeCheckbox");
+const helpIcon = document.getElementById("helpIcon");
+
+// Sidepanel Elements
+const historyBtn = document.getElementById("historyBtn");
+
 let currentSummary = "";
 let currentUrl = "";
 
-// INITIALIZATION
+// Initialization //
 
-// Auto dark mode 
-function detectDarkMode() {
+// Detect browser theme preference
+function getBrowserTheme() {
   if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
-    document.body.classList.add('dark');
+    return 'dark';
+  } else if (window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches) {
+    return 'light';
+  }
+  // Default to light if no preference detected
+  return 'light';
+}
+
+// Load theme preference
+function loadTheme() {
+  chrome.storage.local.get(["theme", "themeManuallySet"], (data) => {
+    let theme;
+    
+    // If user has manually set a preference, use it
+    if (data.themeManuallySet && data.theme) {
+      theme = data.theme;
+    } else {
+      // Otherwise, detect browser theme preference, default to light
+      theme = getBrowserTheme();
+    }
+    
+    const isLight = theme === "light";
+    if (isLight) {
+      document.body.classList.add('light');
+      if (themeCheckbox) themeCheckbox.checked = true;
+    } else {
+      document.body.classList.remove('light');
+      if (themeCheckbox) themeCheckbox.checked = false;
+    }
+  });
+  
+  // Listen for browser theme changes
+  if (window.matchMedia) {
+    const mediaQuery = window.matchMedia('(prefers-color-scheme: dark)');
+    mediaQuery.addEventListener('change', (e) => {
+      // Only update if user hasn't manually set a preference
+      chrome.storage.local.get(["themeManuallySet"], (data) => {
+        if (!data.themeManuallySet) {
+          loadTheme();
+        }
+      });
+    });
   }
 }
-detectDarkMode();
+
+// Toggle theme
+function toggleTheme() {
+  const isLight = document.body.classList.contains('light');
+  const newTheme = isLight ? "dark" : "light";
+  
+  if (isLight) {
+    document.body.classList.remove('light');
+  } else {
+    document.body.classList.add('light');
+  }
+  
+  // Save theme and mark it as manually set by user
+  chrome.storage.local.set({ 
+    theme: newTheme,
+    themeManuallySet: true 
+  });
+}
+
+// Theme toggle event listener
+if (themeCheckbox) {
+  themeCheckbox.addEventListener("change", toggleTheme);
+}
+
+// Help icon click handler
+if (helpIcon) {
+  helpIcon.addEventListener("click", () => {
+    // You can add help modal or link here
+    showToast("Help: Paste text or URL to get started!");
+  });
+}
+
+// History button - opens sidepanel
+let history = [];
+
+// Open sidepanel when history button is clicked
+function openSidePanel() {
+  console.log("Opening sidepanel...");
+  
+  // Send message to background script to open sidepanel
+  // Popups may not have direct access to sidePanel API
+  chrome.runtime.sendMessage({ action: "open_sidepanel" }, (response) => {
+    if (chrome.runtime.lastError) {
+      console.error("Error opening side panel:", chrome.runtime.lastError);
+      showToast("Error opening history panel. Please try again.");
+    } else if (response && response.ok) {
+      console.log("Sidepanel opened successfully");
+    } else if (response && response.error) {
+      console.error("Error:", response.error);
+      showToast("Error: " + response.error);
+    }
+  });
+}
+
+if (historyBtn) {
+  historyBtn.addEventListener("click", (e) => {
+    e.preventDefault();
+    e.stopPropagation();
+    console.log("History button clicked");
+    openSidePanel();
+  });
+} else {
+  console.error("History button not found!");
+}
+
+
+// Listen for history item loading from sidepanel
+chrome.storage.onChanged.addListener((changes, areaName) => {
+  if (areaName === 'local' && changes.pendingHistoryItem) {
+    const item = changes.pendingHistoryItem.newValue;
+    if (item) {
+      loadHistoryItemFromSidepanel(item);
+      // Clear the pending item
+      chrome.storage.local.remove("pendingHistoryItem");
+    }
+  }
+});
+
+function loadHistoryItemFromSidepanel(item) {
+  if (!item) return;
+  
+  // Load the summary into the result div
+  resultDiv.textContent = item.summary;
+  currentSummary = item.summary;
+  
+  // Load the input if it was text (not URL)
+  if (item.input && !item.url) {
+    inputText.value = item.input;
+    currentUrl = "";
+  } else if (item.url) {
+    inputText.value = item.url;
+    currentUrl = item.url;
+  }
+  
+  showToast("History item loaded");
+}
+
+// History management - save to chrome.storage.local
+function saveToHistory(summary, input, url = "") {
+  if (!summary || !summary.trim()) return;
+  
+  const historyItem = {
+    id: Date.now(),
+    summary: summary.trim(),
+    input: input.substring(0, 200), // Store first 200 chars of input
+    url: url || "",
+    timestamp: new Date().toISOString(),
+    date: new Date().toLocaleDateString(),
+    time: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
+  };
+  
+  // Save to chrome.storage.local (persistent local cache)
+  chrome.storage.local.get(["history", "historyLimit"], (data) => {
+    try {
+      const existingHistory = data.history || [];
+      // Remove duplicate if same summary exists
+      const filteredHistory = existingHistory.filter(item => item.summary !== historyItem.summary);
+      // Add to beginning of array
+      filteredHistory.unshift(historyItem);
+      // Keep only items up to the limit
+      const limit = data.historyLimit || 100;
+      const limitedHistory = filteredHistory.slice(0, limit);
+      
+      chrome.storage.local.set({ history: limitedHistory }, () => {
+        if (chrome.runtime.lastError) {
+          console.error("Error saving history:", chrome.runtime.lastError);
+        }
+      });
+    } catch (error) {
+      console.error("Error processing history:", error);
+    }
+  });
+}
+
+// Load theme on startup
+loadTheme();
+
+// Listen for history item loading from sidepanel
+chrome.storage.onChanged.addListener((changes, areaName) => {
+  if (areaName === 'local' && changes.pendingHistoryItem) {
+    const item = changes.pendingHistoryItem.newValue;
+    if (item) {
+      loadHistoryItemFromSidepanel(item);
+      chrome.storage.local.remove("pendingHistoryItem");
+    }
+  }
+});
 
 // Load selected text from page
 chrome.tabs.query({ active: true, currentWindow: true }, (tabs) => {
@@ -145,6 +340,11 @@ document.getElementById("summarizeBtn").addEventListener("click", async () => {
       currentSummary = data.summary || "";
       resultDiv.textContent = currentSummary;
       
+      // Save to history
+      if (currentSummary) {
+        saveToHistory(currentSummary, text, currentUrl || "");
+      }
+      
       // Show highlights if available
       if (data.highlights && data.highlights.length > 0) {
         highlightsDiv.innerHTML = "";
@@ -162,7 +362,7 @@ document.getElementById("summarizeBtn").addEventListener("click", async () => {
         logUserAction("summarize", currentUrl, 1);
       }
       
-      showToast("✅ Summary generated!");
+      showToast("Summary generated!");
     }
   } catch (error) {
     resultDiv.textContent = "Error: " + error.message;
@@ -449,9 +649,12 @@ document.querySelectorAll(".share-btn").forEach(btn => {
     showLoading(true);
     
     try {
+      // Map "x" to "twitter" for API compatibility
+      const apiPlatform = platform === "x" ? "twitter" : platform;
+      
       const data = await callApi("share_summary", {
         summary: currentSummary,
-        platform
+        platform: apiPlatform
       });
       
       if (data.error) {
@@ -460,12 +663,13 @@ document.querySelectorAll(".share-btn").forEach(btn => {
         if (platform === "clipboard") {
           // Copy to clipboard
           await navigator.clipboard.writeText(currentSummary);
-          showToast("📋 Copied to clipboard!");
+          showToast("✅ Copied to clipboard!");
         } else {
           // Open share URL 
           if (data.url) {
             chrome.tabs.create({ url: data.url });
-            showToast(`✅ Opening ${platform}...`);
+            const platformName = platform === "x" ? "X" : platform.charAt(0).toUpperCase() + platform.slice(1);
+            showToast(`✅ Opening ${platformName}...`);
           }
         }
         shareModal.style.display = "none";
@@ -546,18 +750,23 @@ document.addEventListener("keydown", (e) => {
   if (e.key === "Escape") {
     shareModal.style.display = "none";
     citationModal.style.display = "none";
+    if (historySettingsModal) historySettingsModal.style.display = "none";
   }
 });
 
 // AUTO-SAVE INPUT 
-
 inputText.addEventListener("input", () => {
+  // Only auto-save if enabled in settings
+  chrome.storage.local.get(["autoSaveInput"], (data) => {
+    if (data.autoSaveInput !== false) {
   chrome.storage.local.set({ savedText: inputText.value });
+    }
+  });
 });
 
 // Restore saved text
-chrome.storage.local.get("savedText", (data) => {
-  if (data.savedText && !inputText.value) {
+chrome.storage.local.get(["savedText", "autoSaveInput"], (data) => {
+  if (data.autoSaveInput !== false && data.savedText && !inputText.value) {
     inputText.value = data.savedText;
   }
 });
