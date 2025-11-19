@@ -25,6 +25,7 @@ const historyList = document.getElementById("historyList");
 const themeToggle = document.getElementById("themeToggle");
 const themeCheckbox = document.getElementById("themeCheckbox");
 const helpIcon = document.getElementById("helpIcon");
+const openShortcutsBtn = document.getElementById("openShortcutsBtn"); // <-- NEW
 
 let currentSummary = "";
 let currentUrl = "";
@@ -99,6 +100,15 @@ if (themeCheckbox) {
 if (helpIcon) {
   helpIcon.addEventListener("click", () => {
     showToast("Help: Paste text or URL to get started!");
+  });
+}
+
+// Open Chrome's Keyboard Shortcut Settings <-- NEW
+if (openShortcutsBtn) {
+  openShortcutsBtn.addEventListener("click", () => {
+    // This command is the standard way to open the Chrome shortcuts page
+    chrome.tabs.create({ url: 'chrome://extensions/shortcuts' });
+    showToast("Opening Chrome Shortcuts page...");
   });
 }
 

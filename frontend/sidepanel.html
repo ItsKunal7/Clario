@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Clario Side Panel</title>
+  <link rel="stylesheet" href="sidepanel.css"> 
+  <script src="sidepanel.js" defer></script>
+</head>
+<body>
+  <div id="sidepanel-root">
+    
+    <div class="header-container">
+        <div class="header-title">Clario</div>
+        <div class="flex-row">
+            
+            <button id="openShortcutsBtn" class="icon-btn" title="Keyboard Shortcuts">
+                ⚙️
+            </button>
+            
+            <div class="theme-toggle flex-row">
+                <span class="theme-label">🌙</span>
+                <label class="switch">
+                    <input type="checkbox" id="themeCheckbox">
+                    <span class="slider"></span>
+                </label>
+                <span class="theme-label">☀️</span>
+            </div>
+            
+            <span id="helpIcon" title="Help">?</span>
+        </div>
+    </div>
+
+    <div class="section-container">
+        <textarea id="inputText" placeholder="Paste text or URL here"></textarea>
+        
+        <div class="options-grid">
+            <select id="lengthSelect">
+                <option value="short">Short</option>
+                <option value="medium" selected>Medium</option>
+                <option value="long">Long</option>
+            </select>
+            <select id="methodSelect">
+                <option value="extractive" selected>Extractive</option>
+                <option value="abstractive">Abstractive</option>
+            </select>
+            <select id="languageSelect">
+                <option value="en" selected>English</option>
+                <option value="es">Spanish</option>
+                <option value="fr">French</option>
+                </select>
+        </div>
+
+        <div class="action-buttons">
+            <button id="summarizeBtn">Summarize</button>
+            <button id="biasBtn" class="secondary-btn">Bias Check</button>
+            <button id="entitiesBtn" class="secondary-btn">Entities</button>
+            <button id="translateBtn" class="secondary-btn">Translate</button>
+        </div>
+        
+    </div>
+    
+    <div class="section-container">
+        <div id="result" class="summary-output"></div>
+        
+        <div class="result-actions">
+            <button id="updateBtn" class="secondary-btn">Check Updates</button>
+            <button id="citationBtn" class="secondary-btn">Citation</button>
+            <button id="shareBtn" class="secondary-btn">Share</button>
+            <button id="copyResultBtn" class="secondary-btn">Copy</button>
+            <button id="historyBtn" class="icon-btn" title="History Settings">
+                📜
+            </button>
+        </div>
+    </div>
+    
+    <div id="highlightsSection" class="section-container">
+      <strong>Highlights:</strong>
+      <div class="chips-container" id="highlights"></div>
+    </div>
+    
+    <div id="entitiesSection" class="section-container">
+      <strong>Entities:</strong>
+      <div class="chips-container" id="entities"></div>
+    </div>
+    
+    <div id="biasSection" class="section-container">
+      <strong>Bias Analysis:</strong>
+      <div id="biasChart"></div>
+      <div id="biasDetails"></div>
+    </div>
+    
+    <div class="section-container">
+        <div class="history-header">
+            <h3>Recent History</h3>
+        </div>
+        <div class="history-list" id="historyList"></div>
+    </div>
+
+    <div id="loadingSpinner" style="display:none;">Loading...</div>
+    <div id="toast" class="toast"></div>
+
+    <div id="shareModal" class="modal">
+        <div class="modal-content">
+            <span class="close-btn" id="closeShareModal">&times;</span>
+            <h3>Share Summary</h3>
+            <div class="action-buttons">
+                <button class="share-btn" data-platform="x">X / Twitter</button>
+                <button class="share-btn" data-platform="facebook">Facebook</button>
+                <button class="share-btn" data-platform="linkedin">LinkedIn</button>
+                <button class="share-btn" data-platform="clipboard">Copy to Clipboard</button>
+            </div>
+        </div>
+    </div>
+    
+    <div id="citationModal" class="modal">
+        <div class="modal-content">
+            <span class="close-btn" id="closeCitationModal">&times;</span>
+            <h3>Generate Citation</h3>
+            <label for="citationStyle">Select Style:</label>
+            <select id="citationStyle">
+                <option value="APA">APA</option>
+                <option value="MLA">MLA</option>
+                <option value="Chicago">Chicago</option>
+            </select>
+            <button id="generateCitationBtn">Generate</button>
+            <div id="citationResult"></div>
+        </div>
+    </div>
+    
+    <div id="historySettingsModal" class="modal">
+        <div class="modal-content">
+            <span class="close-btn" id="closeHistorySettingsModal">&times;</span>
+            <h3>History Settings</h3>
+
+            <div class="history-settings-option">
+                <div class="history-settings-title">Clear Data</div>
+                <button id="clearHistoryModalBtn" class="secondary-btn">Clear All History</button>
+            </div>
+
+            <div class="history-settings-option">
+                <div class="history-settings-title">Export Data</div>
+                <button id="exportHistoryModalBtn" class="secondary-btn">Export to JSON</button>
+            </div>
+
+            <div class="history-settings-option">
+                <div class="history-settings-title">History Limit</div>
+                <label>
+                    <select id="historyLimitModalSelect">
+                        <option value="50">50</option>
+                        <option value="100" selected>100</option>
+                        <option value="200">200</option>
+                    </select>
+                </label>
+                <div class="history-settings-description">Maximum number of items to keep.</div>
+            </div>
+            
+        </div>
+    </div>
+  </div>
+</body>
+</html>

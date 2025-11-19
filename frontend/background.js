@@ -1,3 +1,41 @@
+// --- NEW CODE for Command Listener (Toggle Side Panel) ---
+chrome.commands.onCommand.addListener(async (command) => {
+  if (command === "toggle-clario-sidepanel") {
+    // 1. Get the current active tab
+    const [tab] = await chrome.tabs.query({ active: true, currentWindow: true });
+    
+    if (tab && tab.id) {
+      // 2. Check the current state of the Side Panel for this tab
+      const options = await chrome.sidePanel.getOptions({ tabId: tab.id });
+      
+      try {
+        if (options && options.path) {
+          // If the path is set, the panel is currently open/enabled. We close it.
+          await chrome.sidePanel.setOptions({
+            tabId: tab.id,
+            path: "" // Set path to empty string to close/disable it
+          });
+        } else {
+          // If the path is not set (closed), we open it.
+          await chrome.sidePanel.setOptions({
+            tabId: tab.id,
+            path: "sidepanel.html" // Set the path to open the panel
+          });
+          
+          // Must explicitly call open() when not relying on action.openPanelOnActionClick
+          await chrome.sidePanel.open({ tabId: tab.id });
+        }
+      } catch (error) {
+        // Log error but don't stop the extension (fails on chrome:// pages)
+        console.warn("Could not toggle Side Panel:", error.message);
+      }
+    }
+  }
+});
+// --- END NEW CODE ---
+
+
+// EXISTING LISTENERS
 chrome.runtime.onMessage.addListener((msg, sender, sendResponse) => {
   if (msg.action === "open_popup") {
     if (sender.tab) {

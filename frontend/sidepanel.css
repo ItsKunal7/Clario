@@ -1,0 +1,679 @@
+/* --- Base Styles and Variables --- */
+:root {
+    --light-bg: #ffffff;
+    --light-text: #202124;
+    --light-card-bg: #f8f9fa;
+    --light-border: #dadce0;
+    --light-primary-start: #4285f4; /* Google Blue */
+    --light-primary-end: #3367d6;   /* Darker Blue */
+    --light-secondary-start: #e0e0e0; /* Light Gray */
+    --light-secondary-end: #c9c9c9;   /* Darker Light Gray */
+    --light-accent: #e8f0fe;
+    --light-shadow: rgba(60, 64, 67, 0.1);
+    --light-history-hover: #e0e0e0;
+}
+
+/* Dark Mode Variables (Default) */
+:root:not(.light) {
+    --dark-bg: #202124;
+    --dark-text: #e8eaed;
+    --dark-card-bg: #292a2d;
+    --dark-border: #5f6368;
+    --dark-primary-start: #8ab4f8; /* Lighter Blue for Dark Mode */
+    --dark-primary-end: #669df6;   /* Slightly darker blue */
+    --dark-secondary-start: #44464a; /* Dark Gray for Dark Mode */
+    --dark-secondary-end: #3a3b3e;   /* Slightly darker dark gray */
+    --dark-accent: #3c4043;
+    --dark-shadow: rgba(0, 0, 0, 0.3);
+    --dark-history-hover: #3c3d40;
+}
+
+body {
+    font-family: 'Roboto', Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+    width: 350px; /* Standard width for a side panel */
+    color: var(--dark-text);
+    background-color: var(--dark-bg);
+    transition: background-color 0.3s, color 0.3s;
+    line-height: 1.5;
+}
+
+/* Light Mode Overrides */
+body.light {
+    color: var(--light-text);
+    background-color: var(--light-bg);
+}
+
+/* --- Utility Classes --- */
+.flex-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.section-container {
+    padding: 15px;
+    border-bottom: 1px solid var(--dark-border);
+}
+body.light .section-container {
+    border-bottom: 1px solid var(--light-border);
+}
+
+/* --- Header & Settings --- */
+.header-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 15px;
+    background-color: var(--dark-card-bg);
+    box-shadow: 0 1px 2px var(--dark-shadow);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+body.light .header-container {
+    background-color: var(--light-card-bg);
+    box-shadow: 0 1px 2px var(--light-shadow);
+}
+
+#helpIcon {
+    cursor: pointer;
+    font-size: 1.2em;
+    color: var(--dark-text);
+}
+body.light #helpIcon {
+    color: var(--light-text);
+}
+
+/* Theme Toggle (Switch UI) */
+.switch {
+    position: relative;
+    display: inline-block;
+    width: 34px;
+    height: 20px;
+}
+
+.switch input {
+    opacity: 0;
+    width: 0;
+    height: 0;
+}
+
+.slider {
+    position: absolute;
+    cursor: pointer;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: var(--dark-border);
+    transition: 0.4s;
+    border-radius: 20px;
+}
+
+.slider:before {
+    position: absolute;
+    content: "";
+    height: 14px;
+    width: 14px;
+    left: 3px;
+    bottom: 3px;
+    background-color: white;
+    transition: 0.4s;
+    border-radius: 50%;
+}
+
+input:checked + .slider {
+    background-color: var(--light-primary-start); /* Use start color for consistent look */
+}
+
+input:checked + .slider:before {
+    transform: translateX(14px);
+}
+
+/* --- Input Area --- */
+#inputText {
+    width: 100%;
+    box-sizing: border-box;
+    min-height: 80px;
+    padding: 10px;
+    margin-bottom: 15px;
+    border: 1px solid var(--dark-border);
+    border-radius: 6px;
+    resize: vertical;
+    background-color: var(--dark-card-bg);
+    color: var(--dark-text);
+    font-size: 14px;
+    transition: border-color 0.2s;
+}
+
+#inputText:focus {
+    border-color: var(--dark-primary-start); /* Use start color */
+    outline: none;
+}
+body.light #inputText {
+    background-color: var(--light-card-bg);
+    color: var(--light-text);
+    border: 1px solid var(--light-border);
+}
+body.light #inputText:focus {
+    border-color: var(--light-primary-start); /* Use start color */
+}
+
+/* --- Options/Dropdowns --- */
+.options-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+    margin-bottom: 15px;
+}
+
+select {
+    padding: 8px 10px;
+    border: 1px solid var(--dark-border);
+    border-radius: 4px;
+    background-color: var(--dark-card-bg);
+    color: var(--dark-text);
+    cursor: pointer;
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    appearance: none;
+    background-image: url('data:image/svg+xml;charset=US-ASCII,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22292.4%22%20height%3D%22292.4%22%3E%3Cpath%20fill%3D%22%23e8eaed%22%20d%3D%22M287%2069.9l-143%20143.6c-2.4%202.4-5.8%203.6-9.1%203.6s-6.7-1.2-9.1-3.6L5.4%2069.9c-4.8-4.8-4.8-12.5%200-17.3s12.5-4.8%2017.3%200l135.5%20136.2L269.7%2052.6c4.8-4.8%2012.5-4.8%2017.3%200s4.8%2012.5%200%2017.3z%22%2F%3E%3C%2Fsvg%3E'); /* White/Dark Arrow */
+    background-repeat: no-repeat;
+    background-position: right 8px center;
+    background-size: 12px;
+}
+body.light select {
+    background-color: var(--light-card-bg);
+    color: var(--light-text);
+    border: 1px solid var(--light-border);
+    background-image: url('data:image/svg+xml;charset=US-ASCII,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22292.4%22%20height%3D%22292.4%22%3E%3Cpath%20fill%3D%22%23202124%22%20d%3D%22M287%2069.9l-143%20143.6c-2.4%202.4-5.8%203.6-9.1%203.6s-6.7-1.2-9.1-3.6L5.4%2069.9c-4.8-4.8-4.8-12.5%200-17.3s12.5-4.8%2017.3%200l135.5%20136.2L269.7%2052.6c4.8-4.8%2012.5-4.8%2017.3%200s4.8%2012.5%200%2017.3z%22%2F%3E%3C%2Fsvg%3E'); /* Black/Light Arrow */
+}
+
+/* --- Icon Button for Shortcuts (NEW) --- */
+.icon-btn {
+    background: none;
+    border: none;
+    padding: 5px;
+    margin: 0;
+    cursor: pointer;
+    font-size: 1.2em; /* Ensure icon size matches help icon */
+    color: var(--dark-text);
+    transition: color 0.2s;
+}
+
+.icon-btn:hover {
+    color: var(--dark-primary-start);
+}
+
+body.light .icon-btn {
+    color: var(--light-text);
+}
+
+body.light .icon-btn:hover {
+    color: var(--light-primary-start);
+}
+
+
+/* --- Action Buttons (Dynamic Gradients) --- */
+.action-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 15px;
+}
+
+button {
+    flex-grow: 1;
+    padding: 10px 15px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: 500;
+    transition: all 0.2s ease-in-out; /* Smooth transition for all properties */
+    white-space: nowrap;
+    position: relative;
+    overflow: hidden; /* For hover effect */
+}
+
+/* Primary Button (Summarize) */
+#summarizeBtn {
+    background: linear-gradient(135deg, var(--dark-primary-start) 0%, var(--dark-primary-end) 100%);
+    color: white;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+}
+
+#summarizeBtn::before { /* Hover overlay */
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(255, 255, 255, 0.15); /* Light overlay */
+    opacity: 0;
+    transition: opacity 0.2s ease-in-out;
+}
+
+#summarizeBtn:hover::before {
+    opacity: 1;
+}
+
+#summarizeBtn:active {
+    transform: translateY(1px);
+    box-shadow: 0 1px 2px rgba(0,0,0,0.2);
+}
+
+/* Secondary Buttons */
+.secondary-btn {
+    background: linear-gradient(135deg, var(--dark-secondary-start) 0%, var(--dark-secondary-end) 100%);
+    color: var(--dark-text);
+    border: 1px solid var(--dark-border);
+    box-shadow: 0 1px 2px rgba(0,0,0,0.1);
+}
+
+.secondary-btn::before { /* Hover overlay */
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(255, 255, 255, 0.08); /* Subtle overlay */
+    opacity: 0;
+    transition: opacity 0.2s ease-in-out;
+}
+
+.secondary-btn:hover::before {
+    opacity: 1;
+}
+
+.secondary-btn:active {
+    transform: translateY(1px);
+    box-shadow: 0 0px 1px rgba(0,0,0,0.1);
+}
+
+/* Light Mode Button Overrides */
+body.light #summarizeBtn {
+    background: linear-gradient(135deg, var(--light-primary-start) 0%, var(--light-primary-end) 100%);
+    box-shadow: 0 2px 4px rgba(0,0,0,0.15);
+}
+body.light #summarizeBtn:hover::before {
+    background: rgba(255, 255, 255, 0.2);
+}
+body.light #summarizeBtn:active {
+    box-shadow: 0 1px 2px rgba(0,0,0,0.15);
+}
+
+
+body.light .secondary-btn {
+    background: linear-gradient(135deg, var(--light-secondary-start) 0%, var(--light-secondary-end) 100%);
+    color: var(--light-text);
+    border: 1px solid var(--light-border);
+    box-shadow: 0 1px 2px rgba(0,0,0,0.08);
+}
+body.light .secondary-btn:hover::before {
+    background: rgba(0, 0, 0, 0.05); /* Darker subtle overlay for light mode */
+}
+body.light .secondary-btn:active {
+    box-shadow: 0 0px 1px rgba(0,0,0,0.08);
+}
+
+
+/* --- Result Area --- */
+#result, .summary-output {
+    min-height: 100px;
+    padding: 15px;
+    border: 1px solid var(--dark-border);
+    border-radius: 6px;
+    background-color: var(--dark-card-bg);
+    white-space: pre-wrap;
+    word-wrap: break-word;
+    font-size: 14px;
+}
+body.light #result, body.light .summary-output {
+    border: 1px solid var(--light-border);
+    background-color: var(--light-card-bg);
+}
+
+.result-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 8px;
+    margin-top: 10px;
+}
+
+#copyResultBtn, #shareBtn, #citationBtn, #updateBtn {
+    padding: 6px 10px;
+    font-size: 0.9em;
+    /* Apply gradient styles to these as well */
+    background: linear-gradient(135deg, var(--dark-secondary-start) 0%, var(--dark-secondary-end) 100%);
+    color: var(--dark-text);
+    border: 1px solid var(--dark-border);
+    box-shadow: 0 1px 2px rgba(0,0,0,0.1);
+}
+/* Apply hover/active effects to these smaller buttons too */
+#copyResultBtn::before, #shareBtn::before, #citationBtn::before, #updateBtn::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(255, 255, 255, 0.08);
+    opacity: 0;
+    transition: opacity 0.2s ease-in-out;
+}
+#copyResultBtn:hover::before, #shareBtn:hover::before, #citationBtn:hover::before, #updateBtn:hover::before {
+    opacity: 1;
+}
+#copyResultBtn:active, #shareBtn:active, #citationBtn:active, #updateBtn:active {
+    transform: translateY(1px);
+    box-shadow: 0 0px 1px rgba(0,0,0,0.1);
+}
+body.light #copyResultBtn, body.light #shareBtn, body.light #citationBtn, body.light #updateBtn {
+    background: linear-gradient(135deg, var(--light-secondary-start) 0%, var(--light-secondary-end) 100%);
+    color: var(--light-text);
+    border: 1px solid var(--light-border);
+    box-shadow: 0 1px 2px rgba(0,0,0,0.08);
+}
+body.light #copyResultBtn:hover::before, body.light #shareBtn:hover::before, body.light #citationBtn:hover::before, body.light #updateBtn:hover::before {
+    background: rgba(0, 0, 0, 0.05);
+}
+body.light #copyResultBtn:active, body.light #shareBtn:active, body.light #citationBtn:active, body.light #updateBtn:active {
+    box-shadow: 0 0px 1px rgba(0,0,0,0.08);
+}
+
+
+/* --- Loading Spinner --- */
+#loadingSpinner {
+    display: none;
+    margin: 15px auto;
+    border: 4px solid var(--dark-border);
+    border-top: 4px solid var(--dark-primary-start); /* Use start color for consistent look */
+    border-radius: 50%;
+    width: 25px;
+    height: 25px;
+    animation: spin 1s linear infinite;
+}
+body.light #loadingSpinner {
+    border: 4px solid var(--light-border);
+    border-top: 4px solid var(--light-primary-start); /* Use start color */
+}
+
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+/* --- Highlights and Entities (Chips) --- */
+#highlightsSection, #entitiesSection, #biasSection {
+    display: none;
+    padding: 15px;
+    border-top: 1px solid var(--dark-border);
+}
+
+.chips-container {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 10px;
+}
+
+.chip {
+    background-color: var(--dark-accent);
+    color: var(--dark-text);
+    padding: 4px 10px;
+    border-radius: 12px;
+    font-size: 0.85em;
+    cursor: default;
+}
+
+.entity-chip {
+    cursor: pointer;
+}
+
+.entity-chip:hover {
+    background-color: #4b4c4f;
+}
+
+body.light .chip {
+    background-color: var(--light-accent);
+    color: var(--light-text);
+}
+body.light .entity-chip:hover {
+    background-color: #e6e6e6;
+}
+
+/* --- Bias Section (Chart) --- */
+#biasChart {
+    display: flex;
+    height: 25px;
+    border-radius: 4px;
+    overflow: hidden;
+    margin-top: 10px;
+}
+
+.bias-factual, .bias-biased {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-size: 0.9em;
+    font-weight: bold;
+    transition: width 0.5s;
+}
+
+.bias-factual {
+    background-color: #34a853; /* Green */
+}
+
+.bias-biased {
+    background-color: #ea4335; /* Red */
+}
+
+#biasDetails {
+    margin-top: 10px;
+    padding: 10px;
+    background-color: var(--dark-card-bg);
+    border-radius: 4px;
+}
+body.light #biasDetails {
+    background-color: var(--light-card-bg);
+}
+
+/* --- Toast Notification --- */
+#toast {
+    visibility: hidden;
+    min-width: 250px;
+    background-color: #333;
+    color: #fff;
+    text-align: center;
+    border-radius: 2px;
+    padding: 16px;
+    position: fixed;
+    z-index: 1000;
+    left: 50%;
+    transform: translateX(-50%);
+    bottom: 30px;
+    font-size: 14px;
+}
+
+#toast.show {
+    visibility: visible;
+    animation: fadein 0.5s, fadeout 0.5s 1.5s;
+}
+
+@keyframes fadein {
+    from {bottom: 0; opacity: 0;} 
+    to {bottom: 30px; opacity: 1;}
+}
+
+@keyframes fadeout {
+    from {bottom: 30px; opacity: 1;} 
+    to {bottom: 0; opacity: 0;}
+}
+
+/* --- Modals (Share/Citation/History Settings) --- */
+.modal {
+    display: none; /* Hidden by default */
+    position: fixed;
+    z-index: 2000;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    overflow: auto;
+    background-color: rgba(0,0,0,0.4);
+    justify-content: center;
+    align-items: center;
+}
+
+.modal-content {
+    background-color: var(--dark-bg);
+    margin: auto;
+    padding: 20px;
+    border: 1px solid var(--dark-border);
+    border-radius: 8px;
+    width: 80%;
+    max-width: 400px;
+    box-shadow: 0 4px 8px var(--dark-shadow);
+}
+body.light .modal-content {
+    background-color: var(--light-bg);
+    border: 1px solid var(--light-border);
+    box-shadow: 0 4px 8px var(--light-shadow);
+}
+
+.close-btn {
+    color: var(--dark-border);
+    float: right;
+    font-size: 28px;
+    font-weight: bold;
+    cursor: pointer;
+}
+.close-btn:hover {
+    color: var(--dark-text);
+}
+body.light .close-btn {
+    color: var(--light-border);
+}
+body.light .close-btn:hover {
+    color: var(--light-text);
+}
+
+/* Citation Modal Specifics */
+#citationResult {
+    white-space: pre-wrap;
+    word-break: break-all;
+    background-color: var(--dark-card-bg);
+    padding: 10px;
+    border-radius: 4px;
+    margin-top: 10px;
+    font-size: 14px;
+}
+body.light #citationResult {
+    background-color: var(--light-card-bg);
+}
+
+/* History Settings Modal Specifics */
+.history-settings-option {
+    padding: 10px 0;
+    border-bottom: 1px solid var(--dark-border);
+    margin-bottom: 10px;
+}
+.history-settings-option:last-child {
+    border-bottom: none;
+}
+body.light .history-settings-option {
+    border-bottom: 1px solid var(--light-border);
+}
+
+.history-settings-title {
+    font-weight: bold;
+    margin-bottom: 5px;
+}
+
+.history-settings-description {
+    font-size: 0.9em;
+    color: #9aa0a6;
+}
+
+/* --- History Section --- */
+.history-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 10px;
+}
+
+#historyBtn {
+    /* Ensuring icon-btn styles don't conflict, though they share properties */
+    background: none;
+    border: none;
+    color: var(--dark-text);
+    padding: 0;
+    font-size: 1.2em;
+}
+body.light #historyBtn {
+    color: var(--light-text);
+}
+
+
+.history-list {
+    max-height: 300px; /* Limit history height */
+    overflow-y: auto;
+    padding-right: 5px; /* Space for scrollbar */
+}
+
+.history-item {
+    padding: 10px;
+    border-bottom: 1px solid var(--dark-border);
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+.history-item:hover, .history-item.selected {
+    background-color: var(--dark-history-hover);
+}
+
+body.light .history-item {
+    border-bottom: 1px solid var(--light-border);
+}
+body.light .history-item:hover, body.light .history-item.selected {
+    background-color: var(--light-history-hover);
+}
+
+
+.history-item-title {
+    font-weight: 500;
+    font-size: 1em;
+    color: var(--dark-primary-start); /* Use start color */
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+body.light .history-item-title {
+    color: var(--light-primary-start); /* Use start color */
+}
+
+.history-item-preview {
+    font-size: 0.9em;
+    color: #9aa0a6;
+    margin-top: 3px;
+}
+
+.history-item-meta {
+    font-size: 0.75em;
+    text-align: right;
+    margin-top: 5px;
+    color: #5f6368;
+}
+
+.history-empty {
+    text-align: center;
+    padding: 20px;
+    color: #9aa0a6;
+    font-style: italic;
+}
